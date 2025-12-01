@@ -203,3 +203,59 @@ body {
 .margin-20 {
     margin: 20px;
 }
+
+/* Mobile Responsive Utilities */
+@media (max-width: 600px) {
+    body {
+        font-size: 14px;
+    }
+
+    .padding-30 {
+        padding: 15px !important;
+    }
+
+    .padding-20 {
+        padding: 10px !important;
+    }
+}
+
+@media (max-width: 960px) {
+    /* Tablet and mobile adjustments */
+    .padding-30 {
+        padding: 20px !important;
+    }
+}
+
+/* Responsive text utilities */
+.text-responsive {
+    font-size: clamp(14px, 2vw, 18px);
+}
+
+.title-responsive {
+    font-size: clamp(24px, 5vw, 40px);
+}
+
+/* Responsive container */
+.container-responsive {
+    max-width: 100%;
+    padding: 0 15px;
+    margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+    .container-responsive {
+        max-width: 720px;
+    }
+}
+
+@media (min-width: 992px) {
+    .container-responsive {
+        max-width: 960px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .container-responsive {
+        max-width: 1140px;
+    }
+}

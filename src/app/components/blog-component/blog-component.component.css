@@ -100,3 +100,57 @@
 .fontWeight500 {
     font-weight: 500;
 }
+
+/* Mobile and Desktop Layout Styles */
+.desktop-content-layout {
+    display: flex;
+    flex-direction: row;
+}
+
+.mobile-content-layout {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.mobile-top-bar {
+    margin-left: 5px;
+    margin-top: 20px;
+}
+
+.mobile-blog-list {
+    width: 100% !important;
+    max-height: 80vh;
+}
+
+.mobile-hashtag-card {
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-top: 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 960px) {
+    .blogCard {
+        max-width: 100% !important;
+    }
+
+    .blogListCard {
+        height: auto;
+        max-height: 70vh;
+    }
+
+    .titleFont {
+        width: auto;
+    }
+
+    .topBar {
+        margin-left: 5px;
+        margin-top: 20px;
+    }
+
+    .hasTagCard {
+        margin-left: 0;
+        margin-top: 20px;
+    }
+}

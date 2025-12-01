@@ -154,3 +154,74 @@ li {
     height: 48px;
     object-fit: cover;
 }
+
+/* Mobile and Desktop Layout Styles */
+.desktop-layout {
+    display: flex;
+    flex-direction: row;
+}
+
+.mobile-layout {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.desktop-header {
+    padding-right: 30px;
+}
+
+.mobile-header {
+    padding-right: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.mobile-top-bar {
+    margin-left: 0;
+    margin-top: 20px;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+.mobile-avatar {
+    margin-top: 20px;
+    margin-left: 0;
+    width: 150px;
+    height: 150px;
+}
+
+.mobile-about-card {
+    width: 90% !important;
+    margin: 20px auto !important;
+}
+
+.mobile-timeline {
+    width: 90% !important;
+    margin: 20px auto !important;
+    height: auto !important;
+    max-height: 400px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 960px) {
+    .aboutCard {
+        width: 90% !important;
+        margin: 20px auto !important;
+    }
+
+    .timeLine {
+        width: 90% !important;
+        margin: 20px auto !important;
+    }
+
+    .avatar {
+        margin-left: 0 !important;
+    }
+
+    .topBar {
+        margin-left: 5%;
+    }
+}

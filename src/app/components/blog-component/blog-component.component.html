@@ -1,35 +1,35 @@
 <section class="padding-10">
     <div class="flexDirectionRow">
-        <div class="topBar">
+        <div class="topBar" [class.mobile-top-bar]="isMobile">
             <i class="fa fa-arrow-left back" routerLink="/"></i>
-            <div class="titleFont">
+            <div class="titleFont" [ngStyle]="{'font-size': isMobile ? '28px' : '40px'}">
                 Rahul's Blog
             </div>
         </div>
     </div>
-    <div class="flexDirectionRow padding-30 alignContentCenter">
-        <mat-card class="blogListCard">
+    <div [class.mobile-content-layout]="isMobile" [class.desktop-content-layout]="!isMobile" class="padding-30 alignContentCenter">
+        <mat-card class="blogListCard" [class.mobile-blog-list]="isMobile">
             <div *ngFor="let blog of blogs" class="padding-15">
                 <mat-card mat-elevation-z4 class="padding-15 blogCard" [routerLink]="['blogDetailedView',blog.id ,blog.title]">
-                    <mat-card-title style="font-size: 30px;">
+                    <mat-card-title [ngStyle]="{'font-size': isMobile ? '22px' : '30px'}">
                         {{blog.title}}
                     </mat-card-title>
                     <mat-card-content>
-                        <div class="flexDirectionRow padding-bottom-10">
+                        <div class="flexDirectionRow padding-bottom-10" [ngStyle]="{'flex-wrap': 'wrap'}">
                             <span *ngFor="let tag of blog.hashtags" class="blogHashTag">#{{tag}}</span>
                         </div>
-                        <p class="blogSummary">{{blog.summary}}</p>
+                        <p class="blogSummary" [ngStyle]="{'font-size': isMobile ? '15px' : '18px'}">{{blog.summary}}</p>
                     </mat-card-content>
                     <mat-card-actions align="start">
                         <div class="flexDirectionColumn">
-                            <span class="blogMetaData"><span class="fontWeight500">Read time:</span>&nbsp;&nbsp;{{blog.readTime}}</span>
-                            <span class="blogMetaData"><span class="fontWeight500">Last updated on:</span>&nbsp;&nbsp;{{blog.updatedTime}}</span>
+                            <span class="blogMetaData" [ngStyle]="{'font-size': isMobile ? '12px' : '14px'}"><span class="fontWeight500">Read time:</span>&nbsp;&nbsp;{{blog.readTime}}</span>
+                            <span class="blogMetaData" [ngStyle]="{'font-size': isMobile ? '12px' : '14px'}"><span class="fontWeight500">Last updated on:</span>&nbsp;&nbsp;{{blog.updatedTime}}</span>
                         </div>
                     </mat-card-actions>
                 </mat-card>
             </div>
         </mat-card>
-        <mat-card class="hasTagCard">
+        <mat-card class="hasTagCard" [class.mobile-hashtag-card]="isMobile" *ngIf="!isMobile">
             <mat-card-title class="fontColorWhite">
                 #HashTags
             </mat-card-title>

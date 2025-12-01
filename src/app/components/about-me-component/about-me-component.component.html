@@ -1,15 +1,15 @@
 <section style="padding:10px;">
-    <div style="display: flex; flex-direction:row;">
-        <div style="padding-right: 30px;">
-            <div class="topBar">
+    <div [class.mobile-layout]="isMobile" [class.desktop-layout]="!isMobile">
+        <div [class.mobile-header]="isMobile" [class.desktop-header]="!isMobile">
+            <div class="topBar" [class.mobile-top-bar]="isMobile">
                 <i class="fa fa-arrow-left back" routerLink="/"></i>
-                <div class="pageTitle" style="font-size: 40px; font-weight: bolder; color: white; padding-left: 20%;">
+                <div class="pageTitle" [ngStyle]="{'font-size': isMobile ? '30px' : '40px', 'font-weight': 'bolder', 'color': 'white', 'padding-left': isMobile ? '10px' : '20%'}">
                     ME
                 </div>
             </div>
-            <mat-card mat-card-avatar class="avatar"></mat-card>
+            <mat-card mat-card-avatar class="avatar" [class.mobile-avatar]="isMobile"></mat-card>
         </div>
-        <mat-card class="mat-elevation-z2 aboutCard">
+        <mat-card class="mat-elevation-z2 aboutCard" [class.mobile-about-card]="isMobile">
             <mat-card-header>
                 <mat-card-title>
                     <h3>Self Intro..</h3>
@@ -44,7 +44,7 @@
                 <button mat-raised-button class="buttonStyle">My Resume &nbsp;<i class="fa fa-download" routerLink="/"></i></button>
             </mat-card-actions>
         </mat-card>
-        <mat-card class="mat-elevation-z2 timeLine scrollable-content">
+        <mat-card class="mat-elevation-z2 timeLine scrollable-content" [class.mobile-timeline]="isMobile">
             <mat-card-header>
                 <mat-card-title>
                     <h3>Timeline</h3>

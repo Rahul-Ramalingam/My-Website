@@ -48,11 +48,12 @@ export class LandingPageComponent implements OnInit, OnDestroy {
   openDialog() {
     const dialogRef = this.dialog.open(ContactFormComponent,
       {
-        width: '450px',
+        width: this.isMobilePhone ? '90vw' : '450px',
+        maxWidth: this.isMobilePhone ? '95vw' : '600px',
         enterAnimationDuration: '200ms',
         exitAnimationDuration: '200ms',
         data: { name:this.name, email:this.email, message:this.message }
-      }); 
+      });
     dialogRef.afterClosed().subscribe(
       result => {
         console.log(result);
